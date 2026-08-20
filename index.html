@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xinyang Zhao — LLM Agents & Multimodal Post-Training</title>
+<meta name="description" content="Personal academic homepage of Xinyang Zhao, M.S. candidate at Southeast University. Research on self-evolving LLM agents, outcome-anchored evaluation, and multimodal post-training.">
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+         color: #1f2937; line-height: 1.65; max-width: 780px; margin: 0 auto; padding: 48px 20px 32px; background: #fff; }
+  a { color: #1d4ed8; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  header { display: flex; gap: 22px; align-items: center; }
+  .avatar { flex: 0 0 auto; width: 76px; height: 76px; border-radius: 50%; background: #1e3a5f; color: #fff;
+            display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 600; letter-spacing: .02em; }
+  h1 { font-size: 29px; margin: 0 0 4px; color: #111827; }
+  .tagline { margin: 0; color: #4b5563; font-size: 15px; }
+  .links { margin: 6px 0 0; font-size: 14px; color: #6b7280; }
+  .links a { margin-right: 14px; }
+  h2 { font-size: 14px; text-transform: uppercase; letter-spacing: .09em; color: #1e3a5f;
+       border-bottom: 2px solid #e5e7eb; padding-bottom: 6px; margin: 42px 0 14px; }
+  p { margin: 10px 0; }
+  ul { margin: 8px 0; padding-left: 20px; }
+  li { margin: 6px 0; }
+  .pub { margin: 16px 0; }
+  .pub .title { font-weight: 600; color: #111827; }
+  .pub .meta { font-size: 14px; color: #6b7280; margin-top: 2px; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 10px;
+         margin-right: 8px; vertical-align: 1px; }
+  .tag.under-review { background: #fef3c7; color: #92400e; }
+  .tag.in-prep { background: #e0e7ff; color: #3730a3; }
+  .tag.published { background: #dcfce7; color: #166534; }
+  .exp { margin: 14px 0; }
+  .exp .role { font-weight: 600; color: #111827; }
+  .exp .meta { font-size: 14px; color: #6b7280; }
+  footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid #e5e7eb; font-size: 13px; color: #9ca3af; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="avatar">XZ</div>
+  <div>
+    <h1>Xinyang Zhao</h1>
+    <p class="tagline">M.S. Candidate, Southeast University · LLM Agents / Multimodal Post-Training</p>
+    <p class="links">
+      <a href="mailto:zhaoxinyang@seu.edu.cn">Email</a>
+      <a href="https://github.com/newyoung-zhao">GitHub</a>
+    </p>
+  </div>
+</header>
+
+<h2>About</h2>
+<p>I am a master's student in Intelligent Transportation Systems at Southeast University (expected 2027),
+advised by Prof. Pan Liu and Prof. Chengcheng Xu. My research sits at the intersection of large language
+models and sequential decision-making: <strong>self-evolving LLM agents</strong>,
+<strong>outcome-anchored evaluation for LLM-as-a-Judge</strong>, and <strong>multimodal post-training</strong>
+(VLM / VLA, world models) for long-horizon traffic video understanding. I have completed four internships at
+Alibaba, vivo, and Huawei, working on large-model algorithms in industrial settings.</p>
+
+<h2>News</h2>
+<ul>
+  <li><strong>2026.08</strong> — Paper <em>Outcome-Anchored Rubrics for LLM-as-a-Judge</em> submitted to WSDM 2027.</li>
+  <li><strong>2026.08</strong> — Started post-training experiments for <em>Traffic-VLA</em> (multi-view traffic video understanding).</li>
+  <li><strong>2026</strong> — National First Prize, the 19th "Challenge Cup" National Collegiate Extracurricular Academic Competition.</li>
+  <li><strong>2025.09</strong> — First-author paper <em>CMAD</em> published (JCR Q2 journal).</li>
+</ul>
+
+<h2>Publications</h2>
+
+<div class="pub">
+  <span class="tag under-review">Under Review</span>
+  <span class="title">Outcome-Anchored Rubrics for LLM-as-a-Judge</span>
+  <div class="meta">Xinyang Zhao (first author) · submitted to WSDM 2027 (CCF-B)</div>
+  <div class="meta">Evaluation dimensions that emerge from contrasting satisfied vs. dissatisfied outcomes,
+  pruned by multiple-testing correction and certified by psychometric validation — replacing hand-crafted rubrics.</div>
+</div>
+
+<div class="pub">
+  <span class="tag in-prep">In Preparation</span>
+  <span class="title">Traffic-VLA: Temporally Grounded and Topology-Aware Post-Training for Multi-View Traffic Video</span>
+  <div class="meta">Xinyang Zhao (first author) · targeting ICLR 2027</div>
+  <div class="meta">Post-training a Qwen3-VL backbone for fine-grained temporal event grounding, road-network
+  topology reasoning, and visual token compression over long-horizon multi-view traffic video.</div>
+</div>
+
+<div class="pub">
+  <span class="tag published">Published</span>
+  <span class="title">CMAD: A Collaborative Multi-Agent Framework for Unsupervised Traffic Anomaly Detection</span>
+  <div class="meta">Xinyang Zhao (first author) · JCR Q2 journal, 2025</div>
+  <div class="meta">Fully unsupervised multi-agent reinforcement learning with cross-attention temporal fusion and
+  kernel-density hybrid rewards; state-of-the-art on complex temporal anomaly benchmarks.</div>
+</div>
+
+<h2>Experience</h2>
+<ul>
+  <li><strong>Alibaba Group (Taotian)</strong> — LLM Algorithm Intern · 2026.05 – 2026.09</li>
+  <li><strong>vivo</strong> — LLM Algorithm Intern · 2025.10 – 2026.01</li>
+  <li><strong>Alibaba Group (Amap)</strong> — LLM Algorithm Intern · 2025.06 – 2025.09</li>
+  <li><strong>Huawei, 2012 Labs</strong> — Research Intern · 2024.08 – 2024.11</li>
+</ul>
+<p style="font-size:14px;color:#6b7280;">Internship project details are confidential; available upon request.</p>
+
+<h2>Honors</h2>
+<ul>
+  <li>National Scholarship; National First Prize, "Challenge Cup" (19th); National First Prize, Mathematical
+  Modeling Contest for College Students; and 8 provincial/ministerial-level awards in total.</li>
+  <li>Top-5% GPA, Southeast University; recommended for admission to the M.S. program.</li>
+</ul>
+
+<footer>© 2026 Xinyang Zhao · Built with plain HTML, no frameworks.</footer>
+
+</body>
+</html>
