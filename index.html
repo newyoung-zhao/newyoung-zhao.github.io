@@ -3,113 +3,305 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Xinyang Zhao — LLM Agents & Multimodal Post-Training</title>
-<meta name="description" content="Personal academic homepage of Xinyang Zhao, M.S. candidate at Southeast University. Research on self-evolving LLM agents, outcome-anchored evaluation, and multimodal post-training.">
+<title>Xinyang Zhao (赵昕洋) — Post-Training · LLM Agents · Multimodal</title>
+<meta name="description" content="Xinyang Zhao (赵昕洋), M.S. candidate. Research on LLM post-training, self-evolving agents, outcome-anchored evaluation for LLM-as-a-Judge, and multimodal VLM/VLA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  * { box-sizing: border-box; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-         color: #1f2937; line-height: 1.65; max-width: 780px; margin: 0 auto; padding: 48px 20px 32px; background: #fff; }
-  a { color: #1d4ed8; text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  header { display: flex; gap: 22px; align-items: center; }
-  .avatar { flex: 0 0 auto; width: 76px; height: 76px; border-radius: 50%; background: #1e3a5f; color: #fff;
-            display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 600; letter-spacing: .02em; }
-  h1 { font-size: 29px; margin: 0 0 4px; color: #111827; }
-  .tagline { margin: 0; color: #4b5563; font-size: 15px; }
-  .links { margin: 6px 0 0; font-size: 14px; color: #6b7280; }
-  .links a { margin-right: 14px; }
-  h2 { font-size: 14px; text-transform: uppercase; letter-spacing: .09em; color: #1e3a5f;
-       border-bottom: 2px solid #e5e7eb; padding-bottom: 6px; margin: 42px 0 14px; }
-  p { margin: 10px 0; }
-  ul { margin: 8px 0; padding-left: 20px; }
-  li { margin: 6px 0; }
-  .pub { margin: 16px 0; }
-  .pub .title { font-weight: 600; color: #111827; }
-  .pub .meta { font-size: 14px; color: #6b7280; margin-top: 2px; }
-  .tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 10px;
-         margin-right: 8px; vertical-align: 1px; }
-  .tag.under-review { background: #fef3c7; color: #92400e; }
-  .tag.in-prep { background: #e0e7ff; color: #3730a3; }
-  .tag.published { background: #dcfce7; color: #166534; }
-  .exp { margin: 14px 0; }
-  .exp .role { font-weight: 600; color: #111827; }
-  .exp .meta { font-size: 14px; color: #6b7280; }
-  footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid #e5e7eb; font-size: 13px; color: #9ca3af; }
+  :root{
+    --ink:#1b1d21; --muted:#5b6570; --faint:#8a929c; --line:#e7e9ee;
+    --accent:#12365f; --accent-2:#1e5aa8; --accent-soft:#eaf0f7; --bg:#fdfdfc;
+    --side-ink:#eaf1f8; --side-muted:#a9bdd4;
+    --tag-review:#b45309; --tag-review-bg:#fef3c7;
+    --tag-accept:#166534; --tag-accept-bg:#dcfce7;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+       color:var(--ink); line-height:1.7; margin:0; background:var(--bg); font-size:16px;}
+  a{color:var(--accent-2); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+
+  .layout{display:flex; align-items:flex-start; max-width:1120px; margin:0 auto;}
+
+  /* ================= SIDEBAR ================= */
+  aside{position:sticky; top:0; align-self:flex-start; flex:0 0 300px; min-height:100vh;
+        background:linear-gradient(165deg,#123456,#0b2036); color:var(--side-ink);
+        padding:44px 30px; display:flex; flex-direction:column;}
+  .avatar{width:158px; height:158px; border-radius:50%; margin:2px auto 22px;
+          background:linear-gradient(150deg,#2a5c95,#0d2136); color:#fff;
+          display:flex; align-items:center; justify-content:center;
+          font-family:"Newsreader",serif; font-size:60px; font-weight:500;
+          border:3px solid rgba(255,255,255,.14); box-shadow:0 8px 26px rgba(0,0,0,.30);}
+  .s-name{font-family:"Newsreader",serif; font-size:30px; font-weight:600; text-align:center; margin:0; line-height:1.15;}
+  .s-name .zh{display:block; font-size:17px; color:var(--side-muted); font-weight:400; margin-top:5px;}
+  .s-role{text-align:center; color:var(--side-muted); font-size:13.5px; margin:12px 0 24px; line-height:1.5;}
+  .s-divider{height:1px; background:rgba(255,255,255,.12); margin:2px 0 20px;}
+  .s-h{font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:#7f9ab8; margin:22px 0 11px; font-weight:600;}
+  .s-h:first-of-type{margin-top:0;}
+  .s-contact{list-style:none; padding:0; margin:0; font-size:13.5px;}
+  .s-contact li{margin:10px 0; display:flex; gap:10px; align-items:center; color:var(--side-ink); word-break:break-all;}
+  .s-contact li .ic{flex:0 0 16px; color:#7f9ab8; text-align:center; font-size:14px;}
+  .s-contact a{color:var(--side-ink);}
+  .s-contact a:hover{color:#fff;}
+  .connect{display:flex; flex-direction:column; gap:9px;}
+  .cbtn{display:flex; align-items:center; gap:9px; padding:9px 13px; border-radius:8px;
+        color:#fff; font-size:13px; font-weight:600; letter-spacing:.02em;}
+  .cbtn:hover{text-decoration:none; filter:brightness(1.12);}
+  .cbtn .ci{font-size:15px; width:16px; text-align:center;}
+  .cbtn.email{background:#2563eb;}
+  .cbtn.gh{background:#24292e;}
+  .cbtn.xhs{background:#ff2442;}
+  .iconwall{margin:0 0 18px;}
+  .iconwall img{max-width:100%; height:auto;}
+  .s-chips{display:flex; flex-wrap:wrap; gap:7px;}
+  .s-chip{font-size:12px; color:#cfe0f2; background:rgba(255,255,255,.08);
+          border:1px solid rgba(255,255,255,.10); padding:5px 11px; border-radius:14px;}
+  .s-foot{margin-top:auto; padding-top:26px; font-size:11.5px; color:#6d86a3; text-align:center;}
+
+  /* ================= MAIN ================= */
+  main{flex:1; min-width:0; padding:52px 52px 44px;}
+  section{margin-bottom:44px;}
+  section:last-child{margin-bottom:0;}
+  h2.sec{font-family:"Newsreader",serif; font-size:16px; font-weight:600; letter-spacing:.12em;
+         text-transform:uppercase; color:var(--accent); margin:0 0 18px;
+         padding-bottom:8px; border-bottom:1.5px solid var(--line); display:flex; align-items:baseline; gap:9px;}
+  h2.sec .ico{font-size:15px;}
+  h2.sec .cnt{font-family:"Inter"; font-size:12px; letter-spacing:0; color:var(--faint); font-weight:500; text-transform:none; margin-left:auto;}
+  p.lead{margin:0; color:#3a4149; font-size:15.5px;}
+
+  .pub{display:flex; gap:16px; padding:18px 0; border-bottom:1px solid var(--line);}
+  .pub:last-child{border-bottom:none;}
+  .pub .venue{flex:0 0 80px; text-align:center; padding-top:2px;}
+  .pub .venue .v-name{font-family:"Newsreader",serif; font-weight:600; font-size:15px; color:var(--accent); line-height:1.2;}
+  .pub .venue .v-year{display:block; font-size:12px; color:var(--faint); margin-top:2px;}
+  .pub .body{flex:1; min-width:0;}
+  .pub .title{font-weight:600; font-size:16px; color:var(--ink); margin:0 0 4px; line-height:1.42;}
+  .pub .role-line{font-size:13px; color:var(--accent-2); font-weight:600; margin:0 0 5px;}
+  .pub .desc{font-size:14px; color:#4a525b; margin:6px 0 0;}
+  .pub .meta{margin-top:8px; display:flex; flex-wrap:wrap; gap:8px; align-items:center;}
+  .tag{font-size:11.5px; font-weight:600; padding:2px 9px; border-radius:11px; letter-spacing:.02em;}
+  .tag.review{color:var(--tag-review); background:var(--tag-review-bg);}
+  .tag.accept{color:var(--tag-accept); background:var(--tag-accept-bg);}
+  .tag.rank{color:var(--muted); background:#f1f3f6;}
+
+  .row{display:flex; gap:16px; padding:12px 0; border-bottom:1px solid var(--line);}
+  .row:last-child{border-bottom:none;}
+  .row .when{flex:0 0 124px; color:var(--faint); font-size:13.5px; font-variant-numeric:tabular-nums; padding-top:2px;}
+  .row .what{flex:1;}
+  .row .what .h{font-weight:600; font-size:15.5px; color:var(--ink);}
+  .row .what .s{font-size:14px; color:var(--muted); margin-top:1px;}
+  .confidential{font-size:13px; color:var(--faint); margin:10px 0 0; font-style:italic;}
+
+  /* ---------- skills ---------- */
+  .skills-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:14px;}
+  .skill-card{background:linear-gradient(170deg,#f7fafd,#eef3f9); border:1px solid #e4ebf3;
+              border-radius:12px; padding:15px 17px;}
+  .skill-card.span{grid-column:1 / -1;}
+  .skill-card .kk{font-weight:600; color:var(--accent); font-size:13.5px; margin-bottom:11px;
+                  display:flex; align-items:center; gap:7px; letter-spacing:.02em;}
+  .skill-card .kk .e{font-size:16px;}
+  .skill-card .vv{display:flex; flex-wrap:wrap; gap:7px;}
+  .pill{font-size:12.5px; color:#1e4272; background:#fff; border:1px solid #d6e0ec;
+        padding:4px 11px; border-radius:20px; font-weight:500;}
+
+  .honors{margin:0; padding-left:20px; color:#3a4149; font-size:14.5px;}
+  .honors li{margin:5px 0;}
+
+  @media(max-width:820px){
+    .layout{flex-direction:column;}
+    aside{position:static; min-height:auto; width:100%; flex-basis:auto;
+          padding:34px 26px; text-align:center;}
+    .avatar{margin-bottom:16px;}
+    .s-contact li{justify-content:center;}
+    .s-chips{justify-content:center;}
+    .s-foot{margin-top:26px;}
+    main{padding:34px 26px;}
+    .pub{flex-direction:column; gap:6px;}
+    .pub .venue{text-align:left; display:flex; gap:8px; align-items:baseline;}
+    .pub .venue .v-year{margin-top:0;}
+    .row{flex-direction:column; gap:4px;}
+    .row .when{flex-basis:100%;}
+    .skills-grid{grid-template-columns:1fr;}
+  }
 </style>
 </head>
 <body>
+<div class="layout">
 
-<header>
-  <div class="avatar">XZ</div>
-  <div>
-    <h1>Xinyang Zhao</h1>
-    <p class="tagline">M.S. Candidate, Southeast University · LLM Agents / Multimodal Post-Training</p>
-    <p class="links">
-      <a href="mailto:zhaoxinyang@seu.edu.cn">Email</a>
-      <a href="https://github.com/newyoung-zhao">GitHub</a>
-    </p>
-  </div>
-</header>
+  <!-- ================= SIDEBAR ================= -->
+  <aside>
+    <div class="avatar">XZ</div>
+    <h1 class="s-name">Xinyang Zhao<span class="zh">赵昕洋</span></h1>
+    <p class="s-role">M.S. Candidate<br>LLM Post-Training &amp; Agents</p>
 
-<h2>About</h2>
-<p>I am a master's student in Intelligent Transportation Systems at Southeast University (expected 2027),
-advised by Prof. Pan Liu and Prof. Chengcheng Xu. My research sits at the intersection of large language
-models and sequential decision-making: <strong>self-evolving LLM agents</strong>,
-<strong>outcome-anchored evaluation for LLM-as-a-Judge</strong>, and <strong>multimodal post-training</strong>
-(VLM / VLA, world models) for long-horizon traffic video understanding. I have completed four internships at
-Alibaba, vivo, and Huawei, working on large-model algorithms in industrial settings.</p>
+    <div class="s-divider"></div>
 
-<h2>News</h2>
-<ul>
-  <li><strong>2026.08</strong> — Paper <em>Outcome-Anchored Rubrics for LLM-as-a-Judge</em> submitted to WSDM 2027.</li>
-  <li><strong>2026.08</strong> — Started post-training experiments for <em>Traffic-VLA</em> (multi-view traffic video understanding).</li>
-  <li><strong>2026</strong> — National First Prize, the 19th "Challenge Cup" National Collegiate Extracurricular Academic Competition.</li>
-  <li><strong>2025.09</strong> — First-author paper <em>CMAD</em> published (JCR Q2 journal).</li>
-</ul>
+    <div class="s-h">Connect with me</div>
+    <div class="connect">
+      <a class="cbtn email" href="mailto:zhaoxinyang@seu.edu.cn" title="zhaoxinyang@seu.edu.cn"
+         onclick="if(navigator.clipboard){navigator.clipboard.writeText('zhaoxinyang@seu.edu.cn');var l=this.querySelector('.lbl');l.textContent='Copied!';setTimeout(function(){l.textContent='Email';},1400);}"><span class="ci">✉</span><span class="lbl">Email</span></a>
+      <a class="cbtn gh" href="https://github.com/newyoung-zhao"><span class="ci">⌂</span>GitHub</a>
+      <a class="cbtn xhs" href="https://www.xiaohongshu.com/user/profile/5f54a72c000000000100481c"><span class="ci">📕</span>Xiaohongshu</a>
+    </div>
 
-<h2>Publications</h2>
+    <div class="s-h">Research</div>
+    <div class="s-chips">
+      <span class="s-chip">Post-Training</span>
+      <span class="s-chip">Self-Evolving Agents</span>
+      <span class="s-chip">LLM-as-a-Judge</span>
+      <span class="s-chip">VLM / VLA</span>
+    </div>
 
-<div class="pub">
-  <span class="tag under-review">Under Review</span>
-  <span class="title">Outcome-Anchored Rubrics for LLM-as-a-Judge</span>
-  <div class="meta">Xinyang Zhao (first author) · submitted to WSDM 2027 (CCF-B)</div>
-  <div class="meta">Evaluation dimensions that emerge from contrasting satisfied vs. dissatisfied outcomes,
-  pruned by multiple-testing correction and certified by psychometric validation — replacing hand-crafted rubrics.</div>
+    <div class="s-foot">© 2026 Xinyang Zhao<br>Built with plain HTML</div>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main>
+
+    <section id="about">
+      <h2 class="sec"><span class="ico">👋</span> About</h2>
+      <p class="lead">I am a master's student in Intelligent Transportation Systems (A+ discipline, ranked #1
+      nationwide), expected 2027. My research connects large language models with sequential decision-making:
+      how agents can <em>induce and validate their own evaluation criteria from real outcomes</em>, and how
+      multimodal models can be post-trained for long-horizon video understanding. I have completed four
+      large-model algorithm internships across Alibaba (Taotian &amp; Amap), vivo, and Huawei, and I am seeking
+      full-time roles in LLM post-training and agent systems.</p>
+    </section>
+
+    <section id="education">
+      <h2 class="sec"><span class="ico">🎓</span> Education</h2>
+      <div class="row"><div class="when">2024 – 2027</div><div class="what">
+        <div class="h">Southeast University — M.S., Intelligent Transportation Systems</div>
+        <div class="s">Recommended admission · GPA 89.8/100 (top 5%) · National Scholarship · A+ discipline (#1 in China)</div></div></div>
+      <div class="row"><div class="when">2020 – 2024</div><div class="what">
+        <div class="h">Southeast University — B.Eng., Transportation Engineering</div>
+        <div class="s">GPA 3.88/4.8 · Suzhou Yucai Scholarship (top 1%) · Merit Student</div></div></div>
+      <div class="row"><div class="when">2023.06 – 2023.08</div><div class="what">
+        <div class="h">Nanyang Technological University — Exchange, Computer &amp; Data Science</div>
+        <div class="s">Grade A · Outstanding Exchange Student · data mining, statistics, machine learning</div></div></div>
+    </section>
+
+    <section id="experience">
+      <h2 class="sec"><span class="ico">💼</span> Experience</h2>
+      <div class="row"><div class="when">2026.05 – 2026.09</div><div class="what">
+        <div class="h">Alibaba Group · Taotian (Taobao Platform)</div>
+        <div class="s">Algorithm Intern — Agent &amp; AI Applications</div></div></div>
+      <div class="row"><div class="when">2025.10 – 2026.01</div><div class="what">
+        <div class="h">vivo · AI Technology Division</div>
+        <div class="s">Algorithm Intern — Post-Training &amp; Multimodal</div></div></div>
+      <div class="row"><div class="when">2025.06 – 2025.09</div><div class="what">
+        <div class="h">Alibaba Group · Amap (AutoNavi)</div>
+        <div class="s">Algorithm Intern — Post-Training &amp; Agent</div></div></div>
+      <div class="row"><div class="when">2024.08 – 2024.11</div><div class="what">
+        <div class="h">Huawei · 2012 Labs (Markov Lab)</div>
+        <div class="s">Algorithm Intern — AI Infra</div></div></div>
+      <p class="confidential">Internship project details are confidential and available upon request.</p>
+    </section>
+
+    <section id="publications">
+      <h2 class="sec"><span class="ico">📄</span> Publications <span class="cnt">selected · first-authored</span></h2>
+
+      <div class="pub">
+        <div class="venue"><span class="v-name">T-ITS</span><span class="v-year">2027</span></div>
+        <div class="body">
+          <p class="title">Traffic-VLA: Temporally Grounded and Topology-Aware Post-Training for Multi-View Traffic Video</p>
+          <p class="role-line">First author</p>
+          <div class="meta">
+            <span class="tag review">Under Review</span>
+            <span class="tag rank">IEEE T-ITS · JCR Q1 · CCF-B</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <div class="venue"><span class="v-name">WSDM</span><span class="v-year">2027</span></div>
+        <div class="body">
+          <p class="title">Where Do Rubrics Come From? Outcome-Anchored Dimension Induction with Psychometric Validation for LLM-as-a-Judge</p>
+          <p class="role-line">First author</p>
+          <div class="meta">
+            <span class="tag review">Under Review</span>
+            <span class="tag rank">WSDM · CCF-B</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <div class="venue"><span class="v-name">TTRA</span><span class="v-year">2026</span></div>
+        <div class="body">
+          <p class="title">CMAD: A Cooperative Multi-Agent Framework Leveraging Transformer-Contextual Q-Networks for Unsupervised Traffic Anomaly Detection</p>
+          <p class="role-line">First author</p>
+          <div class="meta">
+            <span class="tag accept">Accepted</span>
+            <span class="tag rank">TTRA · JCR Q2</span>
+            <span><a href="https://github.com/newyoung-zhao/CMAD-anomaly-detection">code</a></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <div class="venue"><span class="v-name">Highway</span><span class="v-year">2025</span></div>
+        <div class="body">
+          <p class="title">Refined Hard-Shoulder Control Strategies for Expressway Interchange Hubs</p>
+          <p class="role-line">First author</p>
+          <div class="meta">
+            <span class="tag accept">Accepted</span>
+            <span class="tag rank">Highway · Peking Univ. Core</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2 class="sec"><span class="ico">🛠</span> Skills &amp; Tools</h2>
+      <div class="iconwall">
+        <img src="https://skillicons.dev/icons?i=python,pytorch,tensorflow,git,linux,docker,vscode,latex,bash&theme=light" alt="Python, PyTorch, TensorFlow, Git, Linux, Docker, VS Code, LaTeX, Bash">
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card"><div class="kk"><span class="e">⚙️</span>Post-Training</div><div class="vv">
+          <span class="pill">SFT</span><span class="pill">DPO</span><span class="pill">RL</span>
+          <span class="pill">CoT Distillation</span><span class="pill">Data Alignment</span></div></div>
+        <div class="skill-card"><div class="kk"><span class="e">🤖</span>Agents</div><div class="vv">
+          <span class="pill">Self-Evolving Loop</span><span class="pill">Multi-Agent RL</span>
+          <span class="pill">Tool Use</span></div></div>
+        <div class="skill-card"><div class="kk"><span class="e">📊</span>Evaluation</div><div class="vv">
+          <span class="pill">LLM-as-a-Judge</span><span class="pill">Rubric Induction</span>
+          <span class="pill">DML</span><span class="pill">ICC / BH-FDR</span></div></div>
+        <div class="skill-card"><div class="kk"><span class="e">🖼️</span>Multimodal</div><div class="vv">
+          <span class="pill">VLM</span><span class="pill">VLA</span>
+          <span class="pill">Visual Token Compression</span><span class="pill">World Model (RSSM)</span></div></div>
+        <div class="skill-card span"><div class="kk"><span class="e">💻</span>Stack</div><div class="vv">
+          <span class="pill">Python</span><span class="pill">PyTorch</span><span class="pill">Transformers</span>
+          <span class="pill">ODPS / SQL</span></div></div>
+      </div>
+    </section>
+
+    <section id="ongoing">
+      <h2 class="sec"><span class="ico">🚧</span> Ongoing</h2>
+      <div class="row">
+        <div class="when">M.S. Thesis</div>
+        <div class="what">
+          <div class="h">World-Model-Based Traffic Control Policy Generation</div>
+          <div class="s">Building on the Traffic-VLA video backbone: an RSSM latent world model jointly predicts
+          traffic state, control action, and reward; policy optimized via world-model rollouts with ensemble
+          uncertainty, safety masking, and risk-constrained action re-ranking.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="honors">
+      <h2 class="sec"><span class="ico">🏆</span> Honors</h2>
+      <ul class="honors">
+        <li>National First Prize — 19th "Challenge Cup" National Collegiate Extracurricular Academic Competition</li>
+        <li>National First Prize — China Undergraduate Mathematical Contest in Modeling</li>
+        <li>National First Prize — 21st National Transportation Science &amp; Technology Competition</li>
+        <li>First Prize — China Smart City Graduate Technology Competition</li>
+        <li>National Scholarship · 8 provincial/ministerial-level awards in total</li>
+      </ul>
+    </section>
+
+  </main>
 </div>
-
-<div class="pub">
-  <span class="tag in-prep">In Preparation</span>
-  <span class="title">Traffic-VLA: Temporally Grounded and Topology-Aware Post-Training for Multi-View Traffic Video</span>
-  <div class="meta">Xinyang Zhao (first author) · targeting ICLR 2027</div>
-  <div class="meta">Post-training a Qwen3-VL backbone for fine-grained temporal event grounding, road-network
-  topology reasoning, and visual token compression over long-horizon multi-view traffic video.</div>
-</div>
-
-<div class="pub">
-  <span class="tag published">Published</span>
-  <span class="title">CMAD: A Collaborative Multi-Agent Framework for Unsupervised Traffic Anomaly Detection</span>
-  <div class="meta">Xinyang Zhao (first author) · JCR Q2 journal, 2025</div>
-  <div class="meta">Fully unsupervised multi-agent reinforcement learning with cross-attention temporal fusion and
-  kernel-density hybrid rewards; state-of-the-art on complex temporal anomaly benchmarks.</div>
-</div>
-
-<h2>Experience</h2>
-<ul>
-  <li><strong>Alibaba Group (Taotian)</strong> — LLM Algorithm Intern · 2026.05 – 2026.09</li>
-  <li><strong>vivo</strong> — LLM Algorithm Intern · 2025.10 – 2026.01</li>
-  <li><strong>Alibaba Group (Amap)</strong> — LLM Algorithm Intern · 2025.06 – 2025.09</li>
-  <li><strong>Huawei, 2012 Labs</strong> — Research Intern · 2024.08 – 2024.11</li>
-</ul>
-<p style="font-size:14px;color:#6b7280;">Internship project details are confidential; available upon request.</p>
-
-<h2>Honors</h2>
-<ul>
-  <li>National Scholarship; National First Prize, "Challenge Cup" (19th); National First Prize, Mathematical
-  Modeling Contest for College Students; and 8 provincial/ministerial-level awards in total.</li>
-  <li>Top-5% GPA, Southeast University; recommended for admission to the M.S. program.</li>
-</ul>
-
-<footer>© 2026 Xinyang Zhao · Built with plain HTML, no frameworks.</footer>
-
 </body>
 </html>
