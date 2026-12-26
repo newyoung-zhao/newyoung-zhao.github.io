@@ -51,6 +51,7 @@
       </a>
       <nav id="nav" aria-label="Navigation">
         <a href="#research"><span lang="en">Research</span><span lang="zh-CN">研究方向</span></a>
+        <a href="#projects"><span lang="en">Open source</span><span lang="zh-CN">开源项目</span></a>
         <a href="#publications"><span lang="en">Publications</span><span lang="zh-CN">学术成果</span></a>
         <a href="#education"><span lang="en">Education</span><span lang="zh-CN">教育经历</span></a>
         <a href="#experience"><span lang="en">Experience</span><span lang="zh-CN">实习经历</span></a>
@@ -122,6 +123,43 @@
           <p lang="zh-CN">在硕士课题中，我用世界模型预测不同控制决策下的交通变化，比较各个方案的潜在风险。</p>
         </article>
       </div>
+    </section>
+
+    <section id="projects" class="wrap projects" aria-labelledby="projects-title">
+      <h2 id="projects-title"><span lang="en">Open source</span><span lang="zh-CN">开源项目</span></h2>
+      <article class="project">
+        <div class="project-copy">
+          <h3>agent-trace-viz</h3>
+          <p lang="en">I built this local viewer to compare inputs, replies, tool calls, and estimated costs across AI agent runs. You can edit a prompt and replay a single model call using the same tool results.</p>
+          <p lang="zh-CN">我做了这个本地调试工具，用来对比智能体两次运行的输入、回复、工具调用和估算费用。改写提示词后，可以沿用已有的工具结果，只重放选中的模型调用。</p>
+          <div class="project-links">
+            <a class="more" href="https://github.com/newyoung-zhao/agent-trace-viz-oss"><svg aria-hidden="true"><use href="#github"/></svg><span lang="en">View on GitHub</span><span lang="zh-CN">在 GitHub 查看源码</span></a>
+            <a class="more" lang="en" href="https://github.com/newyoung-zhao/agent-trace-viz-oss/blob/main/docs/images/replay-diff.gif">Watch the demo<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="more" lang="zh-CN" href="https://github.com/newyoung-zhao/agent-trace-viz-oss/blob/main/docs/images/replay-diff-zh-CN.gif">查看重放演示<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+        <figure class="replay">
+          <figcaption>
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <circle class="wash" cx="16" cy="16" r="16"/>
+              <circle cx="16" cy="16" r="11"/><path d="M16 9v7l5 3"/>
+              <circle class="ochre" cx="16" cy="16" r="2"/>
+            </svg>
+            <span lang="en">Museum demo</span><span lang="zh-CN">博物馆问答示例</span>
+            <small lang="en">One tool call</small><small lang="zh-CN">仅调用一次工具</small>
+          </figcaption>
+          <dl>
+            <div>
+              <dt><span lang="en">Original</span><span lang="zh-CN">原始提问</span></dt>
+              <dd><span lang="en">When does it close?</span><span lang="zh-CN">几点闭馆？</span><time>18:00</time></dd>
+            </div>
+            <div>
+              <dt><span lang="en">Replay</span><span lang="zh-CN">单步重放</span></dt>
+              <dd><span lang="en">When is last entry?</span><span lang="zh-CN">最晚几点入馆？</span><time>17:30</time></dd>
+            </div>
+          </dl>
+        </figure>
+      </article>
     </section>
 
     <section id="publications" class="stripe">

@@ -59,8 +59,8 @@ svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColo
 .bar { min-height: var(--barh); justify-content: space-between; gap: 20px; }
 .brand { gap: 11px; color: var(--head); font: 27px/1 var(--serif); letter-spacing: -1px; }
 .brand svg { width: 43px; height: 39px; stroke-width: 1.8; }
-nav { gap: clamp(20px, 2.55vw, 44px); }
-nav a { color: var(--copy); font-size: 14px; font-weight: 500; line-height: 42px; position: relative; }
+nav { gap: clamp(16px, 2.2vw, 36px); }
+nav a { color: var(--copy); font-size: 14px; font-weight: 500; line-height: 42px; position: relative; white-space: nowrap; }
 nav a:hover, nav a[aria-current], button:hover { color: var(--gold); }
 nav a[aria-current]::after { position: absolute; bottom: 2px; left: 0; width: 100%; height: 2px; background: var(--ocher); content: ""; }
 .controls { display: none; color: var(--head); gap: 7px; margin-right: -10px; }
@@ -102,8 +102,8 @@ h2 { font-size: clamp(33px, 2.8vw, 42px); line-height: 1.2; letter-spacing: -.04
 h3 { font-size: clamp(23px, 1.85vw, 28px); line-height: 1.27; letter-spacing: -.025em; }
 main p:not(.summary,.university,.eyebrow) { color: var(--copy); }
 .interests { padding-block: calc(var(--gap) * .83) var(--gap); }
-.interests h2 { display: flex; align-items: center; gap: 25px; }
-.interests h2::after { flex: 1; height: 1px; background: var(--rule); content: ""; }
+.interests h2, .projects h2 { display: flex; align-items: center; gap: 25px; }
+.interests h2::after, .projects h2::after { flex: 1; height: 1px; background: var(--rule); content: ""; }
 .columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 35px; --space: clamp(24px, 3vw, 46px); margin-inline: calc(var(--space) * -1); }
 .columns article { padding-inline: var(--space); }
 .columns article + article { border-left: 1px solid var(--rule); }
@@ -113,6 +113,30 @@ main p:not(.summary,.university,.eyebrow) { color: var(--copy); }
 .columns p, .papers p:not(.eyebrow) { margin-top: 12px; max-width: 66ch; }
 .more { color: var(--pine); margin-top: 14px; font-size: 14px; gap: 4px; }
 .more:hover, .address:hover, .end a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.projects { padding-bottom: var(--gap); }
+.project { display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1fr); align-items: center; gap: 6%; margin-top: 32px; }
+.project-copy h3 { font-size: clamp(27px, 2.2vw, 32px); margin-bottom: 10px; }
+.project-copy p { max-width: 62ch; text-wrap: pretty; }
+.project-links { display: flex; flex-wrap: wrap; gap: 0 25px; margin-top: 12px; }
+.project-links .more { margin-top: 0; min-height: 40px; }
+.project-links .more:first-child { gap: 8px; }
+.project-links .more:first-child svg { width: 18px; height: 18px; }
+
+/* Both model responses branch from the same museum hours lookup. */
+.replay { margin: 0; padding: 22px clamp(20px, 2.3vw, 36px); background: var(--band); border: 1px solid var(--rule); border-radius: 12px; }
+.replay figcaption { display: flex; align-items: center; gap: 12px; color: var(--head); font-weight: 600; }
+.replay figcaption svg { width: 32px; height: 32px; color: var(--pine); }
+.replay small { margin-left: auto; font-weight: 400; font-size: 13px; }
+.replay dl, .replay dd { margin: 0; }
+.replay dl > div { position: relative; padding: 14px 0 10px 44px; display: grid; grid-template-columns: 5rem 1fr; align-items: center; }
+.replay dl > div::before { content: ""; position: absolute; left: 15px; top: 0; bottom: 0; border-left: 1px solid var(--muted); }
+.replay dl > div:last-child::before { bottom: 50%; }
+.replay dl > div::after { content: ""; position: absolute; top: 50%; left: 11px; transform: translateY(-50%); width: 7px; height: 7px; border-radius: 50%; background: var(--band); border: 1px solid var(--muted); }
+.replay dl > div:last-child::after { background: var(--ocher); border-color: var(--ocher); }
+.replay dt { font-size: 13px; color: var(--muted); font-weight: 550; }
+.replay dd { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 15px; }
+.replay time { font: 25px/1.15 var(--serif); color: var(--head); }
+.replay dl > div:last-child :is(dt,time) { color: var(--gold); }
 .stripe { background: var(--band); }
 .split { display: grid; grid-template-columns: 29% 1fr; gap: 5%; padding-block: var(--gap); }
 .heading p { margin-top: 10px; font-size: 15px; }
@@ -160,13 +184,17 @@ html:lang(zh) .eyebrow { font-size: 14px; }
 }
 @media (max-width: 1100px) {
   :root { --gutter: 5vw; }
+  nav { gap: 1.7vw; }
   .intro { width: 51%; }
   .hero .wrap { min-height: 445px; padding-block: 54px; }
   .contact { gap: 20px; }
   .contact a { font-size: 14px; }
   .contact .primary { padding-inline: 16px; }
   .columns { --space: 22px; }
-  .columns p { font-size: 15px; }
+  .columns p, .project-copy p { font-size: 15px; }
+  .project { gap: 4%; }
+  .replay dl > div { grid-template-columns: 4.3rem 1fr; }
+  .replay dd { font-size: 14px; }
   .split { grid-template-columns: 27% 1fr; }
   .entry h3 { font-size: 21px; }
 }
@@ -192,6 +220,8 @@ html:lang(zh) .eyebrow { font-size: 14px; }
   .columns { --space: 17px; }
   .columns h3 { font-size: 21px; }
   .interests { padding-top: 42px; }
+  .project { grid-template-columns: 1fr; gap: 20px; margin-top: 24px; }
+  .replay dl > div { grid-template-columns: 22% 1fr; }
 }
 @media (max-width: 740px) {
   :root { --gutter: max(22px,6vw); --gap: 42px; }
@@ -225,6 +255,15 @@ html:lang(zh) .eyebrow { font-size: 14px; }
   .papers h3 { font-size: 22px; }
   .end a { gap: 4px; }
 }
+@media (max-width: 510px) {
+  .project-links { column-gap: 16px; }
+  .replay { padding: 16px 14px; }
+  .replay figcaption { gap: 7px; font-size: 14px; }
+  .replay small { font-size: 12px; }
+  .replay dl > div { display: block; padding: 12px 0 2px 39px; }
+  .replay dt { font-size: 12px; }
+  .replay time { font-size: 22px; }
+}
 @media (max-width: 380px) {
   .brand { gap: 6px; font-size: 22px; }
   .controls { gap: 0; }
@@ -235,6 +274,8 @@ html:lang(zh) .eyebrow { font-size: 14px; }
   .contact { flex-wrap: wrap; }
   .columns article { grid-template-columns: 37px 1fr; gap: 0 11px; }
   .sketch { width: 38px; height: 33px; }
+  .project-links .more { font-size: 13px; }
+  .replay dd { font-size: 13px; gap: 6px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
