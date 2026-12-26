@@ -27,7 +27,7 @@
     nav.setAttribute('aria-label', zh ? '页面导航' : 'Navigation');
     lang.setAttribute('aria-label', zh ? 'Switch to English' : '切换到中文');
     document.querySelector('meta[name="theme-color"]').content = dark ? '#0a201d' : '#fcfaf4';
-    document.title = zh ? 'young | 东南大学' : 'young | Southeast University';
+    document.title = zh ? 'Young | 东南大学' : 'Young | Southeast University';
   }
   if (navigator.clipboard?.writeText) {
     copy.hidden = false;
