@@ -27,19 +27,19 @@
     nav.setAttribute('aria-label', zh ? '页面导航' : 'Navigation');
     lang.setAttribute('aria-label', zh ? 'Switch to English' : '切换到中文');
     document.querySelector('meta[name="theme-color"]').content = dark ? '#0a201d' : '#fcfaf4';
-    document.title = zh ? '赵昕洋 | 东南大学' : 'Xinyang Zhao (赵昕洋) | Southeast University';
+    document.title = zh ? 'young | 东南大学' : 'young | Southeast University';
   }
   if (navigator.clipboard?.writeText) {
     copy.hidden = false;
     let timer;
     copy.addEventListener('click', async () => {
       const zh = root.lang === 'zh-CN';
-      const addr = document.querySelector('.address').textContent;
+      const addr = document.querySelector('.address').getAttribute('href').slice('mailto:'.length);
       try {
         await navigator.clipboard.writeText(addr);
         message.textContent = zh ? '已复制' : 'Copied';
       } catch {
-        message.textContent = zh ? '请手动复制邮箱地址' : 'Select and copy the address manually';
+        message.textContent = zh ? '请右键点击邮件链接复制地址' : 'Right-click the email link to copy the address';
       }
       clearTimeout(timer);
       timer = setTimeout(() => { message.textContent = ''; }, 2500);
